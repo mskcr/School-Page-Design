@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Çizelge Geçmişi</h3>
+  <a class="btn btn-outline-secondary" href="{{ url_for('main.dashboard') }}">Geri</a>
+</div>
+<table class="table table-sm table-bordered align-middle">
+  <thead>
+    <tr>
+      <th>Yıl</th>
+      <th>Ay</th>
+      <th>Tip</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for sc in schedules %}
+    <tr>
+      <td>{{ sc.year }}</td>
+      <td>{{ sc.month }}</td>
+      <td>{{ sc.shift_type.value }}</td>
+      <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('main.view_schedule', schedule_id=sc.id) }}">Görüntüle</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4"><em>Geçmiş yok.</em></td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

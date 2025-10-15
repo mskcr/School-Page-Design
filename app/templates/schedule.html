@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ sched.year }}-{{ '%02d' % sched.month }} Çizelgesi ({{ sched.shift_type.value }})</h3>
+<table class="table table-sm table-bordered align-middle">
+  <thead>
+    <tr>
+      <th>Tarih</th>
+      <th>Rol</th>
+      <th>Vardiya</th>
+      <th>Personel</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for d in ordered_days %}
+    {% set rows = by_date.get(d, []) %}
+    {% for a in rows %}
+    <tr>
+      <td>{{ d.strftime('%Y-%m-%d') }}</td>
+      <td>{{ a.role.value }}</td>
+      <td>{{ a.slot }}</td>
+      <td>{{ a.staff.name }}</td>
+    </tr>
+    {% else %}
+    <tr>
+      <td>{{ d.strftime('%Y-%m-%d') }}</td>
+      <td colspan="3"><em>Atama yok</em></td>
+    </tr>
+    {% endfor %}
+  {% endfor %}
+  </tbody>
+</table>
+<a class="btn btn-outline-secondary" href="{{ url_for('main.dashboard') }}">Geri</a>
+{% endblock %}
