@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>İzin Yönetimi</h3>
+  <div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('main.dashboard') }}">Geri</a>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3"><div class="card-header">İzin Ekle</div>
+      <div class="card-body">
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <div class="mb-3">{{ form.staff_id.label }} {{ form.staff_id(class_='form-select') }}</div>
+          <div class="mb-3">{{ form.dates.label }} {{ form.dates(class_='form-control', placeholder='2025-10-05, 2025-10-12, 2025-10-21') }}</div>
+          {{ form.submit(class_='btn btn-primary') }}
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card mb-3"><div class="card-header">Son İzinler</div>
+      <ul class="list-group list-group-flush">
+        {% for lv in leaves %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{{ lv.date }} - {{ lv.staff.name }} ({{ lv.staff.role.value }})</span>
+            <a class="btn btn-sm btn-outline-danger" href="{{ url_for('main.delete_leave', leave_id=lv.id) }}">Sil</a>
+          </li>
+        {% else %}
+          <li class="list-group-item">Kayıtlı izin yok.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
